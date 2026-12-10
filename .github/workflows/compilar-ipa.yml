@@ -3,37 +3,3 @@
 name: Compilar IPA
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-jobs:
-  ipa:
-    runs-on: macos-15-intel
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-      - name: Herramientas
-        run: brew install xcodegen
-      - name: Modelo de especies (Core ML)
-        run: |
-          python3 -m venv .venv && source .venv/bin/activate
-          pip install --quiet torch transformers "coremltools==8.*" pillow
-          python herramientas/convertir_modelo.py
-      - name: Generar proyecto y dependencias
-        run: |
-          xcodegen generate
-          pod install
-      - name: Compilar sin firmar
-        run: |
-          xcodebuild -workspace VistaPajaro.xcworkspace -scheme VistaPajaro \
-            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
-      - name: Empaquetar .ipa
-        run: |
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/VistaPajaro.app Payload/
-          zip -qry VistaPajaro.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with:
-          name: VistaPajaro-ipa
-          path: VistaPajaro.ipa
-          retention-days: 14

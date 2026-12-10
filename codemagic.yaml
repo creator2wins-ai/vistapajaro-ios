@@ -1,0 +1,30 @@
+# Codemagic: compila VistaPájaro en un Mac M2 (plan gratis: 500 min/mes) y deja un .ipa sin firmar.
+workflows:
+  ipa-sin-firmar:
+    name: Compilar IPA sin firmar
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    triggering:
+      events: [push]
+      branch_patterns:
+        - pattern: main
+    scripts:
+      - name: Modelo de especies (Core ML)
+        script: |
+          python3 -m venv .venv && source .venv/bin/activate
+          pip install --quiet torch transformers "coremltools==8.*" pillow
+          python herramientas/convertir_modelo.py
+      - name: Proyecto y dependencias
+        script: |
+          brew install xcodegen
+          xcodegen generate
+          pod install
+      - name: Compilar sin firmar
+        script: |
+          xcodebuild -workspace VistaPajaro.xcworkspace -scheme VistaPajaro \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/VistaPajaro.app Payload/
+          zip -qry VistaPajaro.ipa Payload
+    artifacts:
+      - VistaPajaro.ipa
