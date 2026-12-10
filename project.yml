@@ -1,0 +1,27 @@
+# XcodeGen: genera VistaPajaro.xcodeproj con `xcodegen generate`
+name: VistaPajaro
+options:
+  bundleIdPrefix: com.vistapajaro
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  VistaPajaro:
+    type: application
+    platform: iOS
+    settings:
+      base:
+        SWIFT_VERSION: "5.0"
+        PRODUCT_BUNDLE_IDENTIFIER: com.vistapajaro.app
+    sources: [VistaPajaro]
+    resources:
+      - path: VistaPajaro/Modelos
+        optional: true
+    info:
+      path: VistaPajaro/Info.plist
+      properties:
+        CFBundleDisplayName: VistaPájaro
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: Para ver la cámara del jardín en tu red de casa.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]

@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avifauna Pro — Reconocimiento Óptico y Acústico · Apple Design</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      box-sizing: border-box;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 0%, rgba(30, 58, 76, 0.38) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 50% at 80% 100%, rgba(16, 68, 52, 0.25) 0%, transparent 60%),
+        #050608;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      color: #FFFFFF;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chasis realista iPhone 16/17 Pro Titanio Natural */
+    .iphone-chassis {
+      background: #07090D;
+      border-radius: 56px;
+      box-shadow:
+        0 0 0 1.5px rgba(255, 255, 255, 0.22),
+        0 0 0 5px #1D2026,
+        0 0 0 7px #474C56,
+        0 0 0 8.5px #121418,
+        0 40px 100px -15px rgba(0, 0, 0, 0.95),
+        0 0 90px rgba(56, 189, 248, 0.10);
+    }
+
+    /* Apple Liquid Glass auténtico con borde especular */
+    .liquid-glass {
+      background: linear-gradient(155deg, rgba(42, 48, 58, 0.48) 0%, rgba(15, 18, 24, 0.64) 100%);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        0 18px 40px -12px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .liquid-glass-dark {
+      background: linear-gradient(160deg, rgba(18, 21, 28, 0.74) 0%, rgba(9, 11, 16, 0.84) 100%);
+      backdrop-filter: blur(32px) saturate(190%);
+      -webkit-backdrop-filter: blur(32px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 24px 48px -12px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .liquid-pill {
+      background: rgba(14, 17, 23, 0.66);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    /* Física de resorte estilo iOS */
+    .ios-spring {
+      transition: all 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-press {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease;
+    }
+    .ios-press:active {
+      transform: scale(0.95);
+    }
+
+    /* Ocultar scrollbars manteniendo desplazamiento suave */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animación sutil de respiración en retícula óptica */
+    @keyframes reticleBreathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.018); }
+    }
+    .reticle-breathe {
+      animation: reticleBreathe 3.2s ease-in-out infinite;
+    }
+
+    /* Pulso de puntos diagnósticos en ficha de especie */
+    @keyframes hotspotPing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+    .hotspot-ring {
+      animation: hotspotPing 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Destello realista de obturador de cámara */
+    @keyframes shutterFlash {
+      0% { opacity: 0.85; }
+      100% { opacity: 0; }
+    }
+    .shutter-active {
+      animation: shutterFlash 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12 p-3 sm:p-6 antialiased selection:bg-sky-500/30">
+
+  <!-- ===================================================================== -->
+  <!-- PANEL EXTERIOR DE ESCENARIO DE CAMPO (Limpio, discreto y táctil)      -->
+  <!-- ===================================================================== -->
+  <aside class="w-full max-w-[420px] lg:max-w-[330px] flex flex-col gap-4 order-2 lg:order-1">
+    <div class="liquid-glass rounded-[30px] p-5">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-widest text-sky-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Simulador de Campo
+        </span>
+        <span class="text-[11px] text-white/45 font-medium">iOS 26 · Liquid Glass</span>
+      </div>
+      <h2 class="text-lg font-semibold tracking-tight text-white">Escenario óptico en vivo</h2>
+      <p class="text-xs text-white/60 leading-relaxed mt-1 mb-4">
+        Selecciona un ave para probar el enfoque ocular en tiempo real, el espectrograma acústico o su ficha editorial.
+      </p>
+
+      <!-- Selector de 4 aves con miniatura fotográfica real -->
+      <div class="grid grid-cols-2 lg:grid-cols-1 gap-2.5" id="external-scene-list">
+        <!-- Renderizado dinámicamente por JS -->
+      </div>
+    </div>
+
+    <!-- Guía rápida de gestos interactivos -->
+    <div class="hidden lg:flex liquid-glass rounded-[26px] p-4 flex-col gap-2.5 text-xs text-white/70">
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[11px] font-semibold text-white">1</span>
+        <span>Pulsa el <strong class="text-white font-medium">disparador central</strong> para capturar y guardar en el Diario.</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[11px] font-semibold text-white">2</span>
+        <span>Toca <strong class="text-white font-medium">Canto</strong> o el icono de onda para oír la síntesis acústica.</span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <span class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-[11px] font-semibold text-white">3</span>
+        <span>Toca la <strong class="text-white font-medium">cápsula flotante</strong> para abrir la ficha editorial completa.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- CHASIS IPHONE 16 / 17 PRO TITANIO                                     -->
+  <!-- ===================================================================== -->
+  <main class="relative w-full max-w-[416px] h-[868px] max-h-[92vh] iphone-chassis overflow-hidden flex flex-col order-1 lg:order-2 shrink-0">
+
+    <!-- Destello de obturador al hacer foto -->
+    <div id="shutter-overlay" class="absolute inset-0 bg-white opacity-0 pointer-events-none z-50"></div>
+
+    <!-- BARRA DE ESTADO IOS + DYNAMIC ISLAND EXPANSIVA -->
+    <header class="absolute top-0 inset-x-0 z-40 pt-3.5 px-7 flex items-center justify-between pointer-events-none">
+      <span class="text-[14px] font-semibold tracking-tight tabular-nums text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">08:14</span>
+
+      <!-- Dynamic Island Interactiva -->
+      <div id="dynamic-island" class="pointer-events-auto h-[33px] w-[124px] bg-black rounded-full border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.8)] flex items-center justify-between px-3 ios-spring overflow-hidden">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="di-dot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0 transition-colors"></span>
+          <span id="di-label" class="text-[11px] font-medium text-white/85 tracking-tight truncate">Enfoque activo</span>
+        </div>
+        <!-- Mini espectrograma dentro de la Dynamic Island -->
+        <div id="di-bars" class="hidden items-center gap-[2px] h-3.5 mx-1.5">
+          <span class="di-wave w-[2px] h-1.5 bg-sky-400 rounded-full"></span>
+          <span class="di-wave w-[2px] h-3 bg-emerald-400 rounded-full"></span>
+          <span class="di-wave w-[2px] h-2 bg-sky-300 rounded-full"></span>
+          <span class="di-wave w-[2px] h-3.5 bg-amber-300 rounded-full"></span>
+          <span class="di-wave w-[2px] h-1.5 bg-sky-400 rounded-full"></span>
+        </div>
+        <div class="w-2.5 h-2.5 rounded-full bg-[#111622] ring-1 ring-white/10 shrink-0"></div>
+      </div>
+
+      <!-- Iconos de estado iOS -->
+      <div class="flex items-center gap-1.5 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="1" y="10.5" width="2.3" height="3.5" rx="0.7"/>
+          <rect x="4.8" y="8" width="2.3" height="6" rx="0.7"/>
+          <rect x="8.6" y="5" width="2.3" height="9" rx="0.7"/>
+          <rect x="12.4" y="2" width="2.3" height="12" rx="0.7"/>
+        </svg>
+        <div class="w-[23px] h-[11.5px] rounded-[3.5px] border border-white/60 p-[1.5px] flex items-center">
+          <div class="w-[86%] h-full bg-white rounded-[1.5px]"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 1: VISOR ÓPTICO PRO (CÁMARA + RECONOCIMIENTO EN VIVO)      -->
+    <!-- =================================================================== -->
+    <section id="screen-camera" class="relative w-full h-full flex flex-col justify-between overflow-hidden">
+
+      <!-- Fotografía a sangre (100% edge-to-edge) con zoom óptico suave -->
+      <div class="absolute inset-0 bg-[#070A0E] overflow-hidden">
+        <img
+          id="camera-hero-img"
+          src=""
+          alt="Ave en visor óptico"
+          class="w-full h-full object-cover object-center transition-transform duration-700 ease-out origin-center"
+          style="transform: scale(1);"
+        />
+        <!-- Fallback botánico elegante si falla la red -->
+        <div id="camera-fallback-bg" class="hidden absolute inset-0 bg-gradient-to-br from-emerald-950 via-slate-900 to-black"></div>
+
+        <!-- Viñeta óptica realista de teleobjetivo + degradados cinematográficos -->
+        <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 50% 45%, transparent 44%, rgba(4, 6, 10, 0.62) 100%);"></div>
+        <div class="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/65 via-black/25 to-transparent pointer-events-none"></div>
+        <div class="absolute inset-x-0 bottom-0 h-[340px] bg-gradient-to-t from-[#05070A] via-[#05070A]/80 to-transparent pointer-events-none"></div>
+      </div>
+
+      <!-- Barra superior de telemetría de cámara -->
+      <div class="relative z-20 pt-14 px-5 flex items-center justify-between">
+        <div class="liquid-pill rounded-full px-3 py-1.5 flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span class="text-[11px] font-medium text-white/90 tracking-tight tabular-nums">200 mm · f/2.8 · Neural</span>
+        </div>
+
+        <!-- Botón de escucha acústica rápida -->
+        <button onclick="toggleAcousticMode()" id="top-mic-btn" class="liquid-pill ios-press rounded-full px-3 py-1.5 flex items-center gap-2 text-white/90 hover:text-white">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/>
+          </svg>
+          <span id="top-mic-label" class="text-[11px] font-medium">Escuchar</span>
+        </button>
+      </div>
+
+      <!-- ESPECTROGRAMA ACÚSTICO TRANSLÚCIDO (Visible en modo Canto o al escuchar) -->
+      <div id="live-spectrogram-panel" class="relative z-20 mx-5 mt-2 opacity-0 -translate-y-3 pointer-events-none ios-spring">
+        <div class="liquid-glass rounded-2xl p-3">
+          <div class="flex items-center justify-between mb-1.5">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+              <span class="text-[10.5px] font-semibold uppercase tracking-wider text-sky-300">Análisis Bioacústico en Vivo</span>
+            </div>
+            <span id="spectrogram-hz" class="text-[10.5px] font-medium text-white/70 tabular-nums">3.4 kHz · Canto territorial</span>
+          </div>
+          <!-- Canvas de espectrograma en tiempo real -->
+          <canvas id="spectrogram-canvas" class="w-full h-12 rounded-xl bg-black/35 block"></canvas>
+        </div>
+      </div>
+
+      <!-- RETÍCULA DE ENFOQUE OCULAR ESTILO APPLE CAMERA PRO -->
+      <div class="relative z-10 flex-1 flex items-center justify-center px-8 pointer-events-none">
+        <div id="optical-reticle" class="relative w-[228px] h-[228px] reticle-breathe transition-all duration-500">
+          <!-- 4 esquinas luminosas con estética Apple -->
+          <div class="absolute top-0 left-0 w-7 h-7 border-t-[2.5px] border-l-[2.5px] border-amber-300 rounded-tl-2xl drop-shadow-[0_0_10px_rgba(252,211,77,0.75)]"></div>
+          <div class="absolute top-0 right-0 w-7 h-7 border-t-[2.5px] border-r-[2.5px] border-amber-300 rounded-tr-2xl drop-shadow-[0_0_10px_rgba(252,211,77,0.75)]"></div>
+          <div class="absolute bottom-0 left-0 w-7 h-7 border-b-[2.5px] border-l-[2.5px] border-amber-300 rounded-bl-2xl drop-shadow-[0_0_10px_rgba(252,211,77,0.75)]"></div>
+          <div class="absolute bottom-0 right-0 w-7 h-7 border-b-[2.5px] border-r-[2.5px] border-amber-300 rounded-br-2xl drop-shadow-[0_0_10px_rgba(252,211,77,0.75)]"></div>
+
+          <!-- Etiqueta flotante de enfoque ocular -->
+          <div class="absolute -top-8 left-1/2 -translate-x-1/2 liquid-pill rounded-full px-3 py-1 flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+            <span id="eye-focus-label" class="text-[11px] font-semibold text-white tracking-tight tabular-nums">Enfoque ocular · 99,4 %</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONA INFERIOR: ZOOM + CÁPSULA LIQUID GLASS + CONTROLES CÁMARA APPLE -->
+      <div class="relative z-20 px-4 pb-6 flex flex-col gap-3">
+
+        <!-- Selector circular de Zoom óptico (1x / 2x / 5x) -->
+        <div class="flex items-center justify-center">
+          <div class="liquid-pill rounded-full p-1 flex items-center gap-1">
+            <button onclick="setOpticalZoom(1)" id="z-btn-1" class="z-pill w-8 h-8 rounded-full text-[11px] font-semibold tabular-nums bg-white/20 text-amber-300 border border-white/25 transition-all">1x</button>
+            <button onclick="setOpticalZoom(1.42)" id="z-btn-2" class="z-pill w-8 h-8 rounded-full text-[11px] font-semibold tabular-nums text-white/75 hover:text-white transition-all">2x</button>
+            <button onclick="setOpticalZoom(2.05)" id="z-btn-5" class="z-pill w-8 h-8 rounded-full text-[11px] font-semibold tabular-nums text-white/75 hover:text-white transition-all">5x</button>
+          </div>
+        </div>
+
+        <!-- TARJETA FLOTANTE LIQUID GLASS DE IDENTIFICACIÓN (Desliza/Toca para Ficha Editorial) -->
+        <div onclick="openSpeciesDetail()" class="liquid-glass ios-press cursor-pointer rounded-[28px] p-3.5 group">
+          <!-- Pequeño tirador superior estilo sheet de iOS -->
+          <div class="w-9 h-1 rounded-full bg-white/25 mx-auto mb-2.5 group-hover:bg-white/45 transition-colors"></div>
+
+          <div class="flex items-center gap-3.5">
+            <!-- Miniatura circular nítida con anillo de precisión -->
+            <div class="relative w-[58px] h-[58px] rounded-full p-[2px] bg-gradient-to-tr from-emerald-400 via-sky-400 to-amber-300 shrink-0 shadow-lg">
+              <img id="capsule-avatar" src="" alt="Miniatura" class="w-full h-full object-cover rounded-full bg-slate-900" />
+            </div>
+
+            <!-- Datos principales -->
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 mb-0.5">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/35 text-emerald-300 text-[10px] font-semibold tracking-wide">
+                  Coincidencia exacta
+                </span>
+                <span id="capsule-status" class="text-[11px] text-white/65 truncate">Residente</span>
+              </div>
+
+              <h1 id="capsule-common-name" class="text-[18px] font-semibold text-white tracking-tight truncate leading-snug">
+                Martín pescador común
+              </h1>
+              <p id="capsule-sci-name" class="text-[12.5px] italic text-white/65 truncate">
+                Alcedo atthis
+              </p>
+            </div>
+
+            <!-- Indicador de apertura -->
+            <div class="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selector de modo Cámara Apple (FOTO · CANTO · RÁFAGA) -->
+        <div class="flex items-center justify-center gap-6 text-[11px] font-semibold tracking-widest uppercase">
+          <button onclick="setCameraMode('foto')" id="mode-foto" class="cam-mode-btn text-amber-300 transition-colors">Foto</button>
+          <button onclick="setCameraMode('canto')" id="mode-canto" class="cam-mode-btn text-white/50 hover:text-white/80 transition-colors">Canto</button>
+          <button onclick="setCameraMode('rafaga')" id="mode-rafaga" class="cam-mode-btn text-white/50 hover:text-white/80 transition-colors">Ráfaga</button>
+        </div>
+
+        <!-- Fila inferior de controles: Miniatura del Diario · Disparador Háptico · Acceso Ficha -->
+        <div class="flex items-center justify-between px-4 pt-0.5">
+          <!-- Acceso al Cuaderno / Diario con miniatura del último avistamiento -->
+          <button onclick="openJournalView()" class="ios-press relative w-12 h-12 rounded-2xl overflow-hidden border border-white/25 shadow-lg group" title="Abrir Diario de campo">
+            <img id="journal-shortcut-img" src="" alt="Diario" class="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+            <span id="journal-count-pill" class="absolute bottom-0.5 right-0.5 px-1.5 py-0.2 rounded-md bg-black/75 backdrop-blur text-[10px] font-bold text-white tabular-nums">4</span>
+          </button>
+
+          <!-- Disparador háptico central estilo Apple Camera -->
+          <button onclick="triggerShutterCapture()" aria-label="Capturar avistamiento" class="ios-press relative w-[74px] h-[74px] rounded-full p-[4px] border-[3.5px] border-white/90 shadow-[0_0_25px_rgba(255,255,255,0.2)] flex items-center justify-center">
+            <div id="shutter-inner" class="w-full h-full rounded-full bg-white transition-all duration-200"></div>
+          </button>
+
+          <!-- Botón circular para abrir directamente la Ficha Editorial -->
+          <button onclick="openSpeciesDetail()" class="liquid-pill ios-press w-12 h-12 rounded-full flex items-center justify-center text-white/90 hover:text-white" title="Ficha de especie">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 2: FICHA EDITORIAL DE ESPECIE (APPLE DESIGN AWARD STYLE)    -->
+    <!-- =================================================================== -->
+    <section id="screen-detail" class="hidden absolute inset-0 z-30 bg-[#07090D] overflow-y-auto no-scrollbar pb-12">
+
+      <!-- Cabecera fotográfica inmersiva con puntos diagnósticos interactivos -->
+      <div class="relative h-[375px] w-full overflow-hidden">
+        <img id="detail-hero-photo" src="" alt="Fotografía de especie" class="w-full h-full object-cover transition-all duration-500" />
+        <div id="detail-fallback-bg" class="hidden absolute inset-0 bg-gradient-to-br from-sky-950 via-slate-900 to-black"></div>
+
+        <!-- Degradado suave hacia negro carbón profundo (#07090D) -->
+        <div class="absolute inset-0 bg-gradient-to-t from-[#07090D] via-[#07090D]/30 to-black/35"></div>
+
+        <!-- Puntos luminosos diagnósticos sobre el ave -->
+        <div id="diagnostic-hotspots" class="absolute inset-0">
+          <!-- Generados dinámicamente según especie y plumaje -->
+        </div>
+
+        <!-- Controles superiores circulares Liquid Glass -->
+        <div class="absolute top-14 inset-x-5 flex items-center justify-between z-20">
+          <button onclick="closeSpeciesDetail()" class="liquid-pill ios-press w-10 h-10 rounded-full flex items-center justify-center text-white" aria-label="Cerrar ficha">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button onclick="toggleFavoriteBird()" id="detail-fav-btn" class="liquid-pill ios-press w-10 h-10 rounded-full flex items-center justify-center text-white" aria-label="Favorito">
+              <svg id="detail-fav-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </button>
+            <button onclick="shareBirdCard()" class="liquid-pill ios-press w-10 h-10 rounded-full flex items-center justify-center text-white" aria-label="Compartir">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tooltip flotante cuando el usuario toca un punto diagnóstico -->
+        <div id="hotspot-tooltip" class="hidden absolute bottom-28 inset-x-6 z-20 liquid-glass-dark rounded-2xl p-3 text-xs transition-all">
+          <div class="flex items-center justify-between mb-0.5">
+            <span id="hotspot-title" class="font-semibold text-amber-300">Rasgo diagnóstico</span>
+            <span class="text-[10px] text-white/45">Toca otro punto</span>
+          </div>
+          <p id="hotspot-desc" class="text-white/85 leading-relaxed"></p>
+        </div>
+
+        <!-- Bloque de título editorial -->
+        <div class="absolute bottom-3 inset-x-5 z-10">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="detail-family-tag" class="px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur border border-white/15 text-[10.5px] font-medium text-white/85">
+              Alcedinidae
+            </span>
+            <span id="detail-confidence-tag" class="px-2.5 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-400/35 text-[10.5px] font-semibold text-emerald-300 tabular-nums">
+              99,4 % precisión
+            </span>
+          </div>
+          <h1 id="detail-title" class="text-[28px] font-semibold tracking-tight text-white leading-tight">
+            Martín pescador común
+          </h1>
+          <p id="detail-sci" class="text-[15px] italic text-white/65">
+            Alcedo atthis
+          </p>
+        </div>
+      </div>
+
+      <!-- Cuerpo editorial de la ficha -->
+      <div class="px-5 flex flex-col gap-5 mt-2">
+
+        <!-- 4 Métricas rápidas en píldoras de cristal -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="liquid-glass rounded-2xl p-3">
+            <p class="text-[10.5px] uppercase tracking-wider text-white/45 font-medium">Envergadura</p>
+            <p id="metric-wingspan" class="text-[15px] font-semibold text-white mt-0.5 tabular-nums">24 – 26 cm</p>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3">
+            <p class="text-[10.5px] uppercase tracking-wider text-white/45 font-medium">Peso medio</p>
+            <p id="metric-weight" class="text-[15px] font-semibold text-white mt-0.5 tabular-nums">34 – 46 g</p>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3">
+            <p class="text-[10.5px] uppercase tracking-wider text-white/45 font-medium">Hábitat principal</p>
+            <p id="metric-habitat" class="text-[14px] font-semibold text-white mt-0.5 truncate">Ríos y riberas</p>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3">
+            <p class="text-[10.5px] uppercase tracking-wider text-white/45 font-medium">Fenología</p>
+            <p id="metric-phenology" class="text-[14px] font-semibold text-emerald-400 mt-0.5 truncate">Residente anual</p>
+          </div>
+        </div>
+
+        <!-- Comparador visual de plumaje (Segmented Control estilo iOS) -->
+        <div class="liquid-glass rounded-[26px] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-white/55">Morfología y Plumaje</h2>
+            <span class="text-[11px] text-amber-300/90 font-medium">Toca puntos en foto</span>
+          </div>
+
+          <div class="bg-black/45 p-1 rounded-2xl grid grid-cols-3 gap-1 border border-white/10 mb-3.5">
+            <button onclick="selectPlumageTab('male')" id="seg-male" class="seg-btn py-2 rounded-xl text-[11.5px] font-semibold bg-white text-black shadow transition-all">
+              Macho adulto
+            </button>
+            <button onclick="selectPlumageTab('female')" id="seg-female" class="seg-btn py-2 rounded-xl text-[11.5px] font-medium text-white/70 hover:text-white transition-all">
+              Hembra
+            </button>
+            <button onclick="selectPlumageTab('juvenile')" id="seg-juvenile" class="seg-btn py-2 rounded-xl text-[11.5px] font-medium text-white/70 hover:text-white transition-all">
+              Juvenil / Vuelo
+            </button>
+          </div>
+
+          <p id="plumage-description" class="text-[13.5px] leading-relaxed text-white/85">
+            Dorso azul cobalto y turquesa eléctrico iridiscente, mejillas y partes inferiores naranja cobrizo intenso. Pico largo completamente negro en forma de daga.
+          </p>
+
+          <div class="mt-3 pt-3 border-t border-white/10 flex items-start gap-2.5 text-xs text-white/70">
+            <span class="px-2 py-0.5 rounded-md bg-sky-400/15 text-sky-300 font-semibold shrink-0">Nota de campo</span>
+            <p id="plumage-field-note" class="leading-relaxed">Suele posarse inmóvil en ramas bajas sobre aguas limpias antes de zambullirse verticalmente.</p>
+          </div>
+        </div>
+
+        <!-- Reproductor de Sonoteca estilo Apple Music / Notas de Voz -->
+        <div class="liquid-glass rounded-[26px] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-white/55">Sonoteca · Vocalizaciones</h2>
+              <p id="sonoteca-subtitle" class="text-[11.5px] text-white/65 mt-0.5">Silbido agudo penetrante "tsee-kee"</p>
+            </div>
+            <div class="flex items-center gap-1 bg-black/45 p-1 rounded-full border border-white/10">
+              <button onclick="switchCallMode('territorial')" id="call-btn-territorial" class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-white/15 text-white transition-all">
+                Territorial
+              </button>
+              <button onclick="switchCallMode('flight')" id="call-btn-flight" class="px-2.5 py-1 rounded-full text-[10.5px] font-medium text-white/55 hover:text-white transition-all">
+                Vuelo
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-black/45 rounded-2xl p-3 border border-white/10 flex items-center gap-3.5">
+            <button onclick="playSpeciesAudio()" id="sonoteca-play-btn" class="ios-press w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shrink-0 shadow-lg">
+              <svg id="sonoteca-play-icon" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </button>
+
+            <!-- Onda de audio interactiva -->
+            <div id="sonoteca-bars" class="flex-1 flex items-center justify-between gap-[2.5px] h-10">
+              <!-- Barras generadas por JS -->
+            </div>
+
+            <span id="sonoteca-duration" class="text-[11px] font-medium text-white/60 tabular-nums shrink-0">0:04</span>
+          </div>
+        </div>
+
+        <!-- Estacionalidad Anual + Mapa estilizado Península Ibérica -->
+        <div class="liquid-glass rounded-[26px] p-4">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="text-xs font-semibold uppercase tracking-wider text-white/55">Estacionalidad y Distribución</h2>
+              <p class="text-[11.5px] text-emerald-400 font-medium mt-0.5">Península Ibérica y Europa Occidental</p>
+            </div>
+            <span class="text-[11px] text-white/50 tabular-nums">Ene – Dic</span>
+          </div>
+
+          <div class="grid grid-cols-12 gap-3 items-center">
+            <!-- Barras mensuales de abundancia -->
+            <div class="col-span-8">
+              <div id="detail-season-bars" class="grid grid-cols-12 gap-1 items-end h-16 pt-2">
+                <!-- Generado por JS -->
+              </div>
+              <div class="grid grid-cols-12 gap-1 text-center text-[9.5px] font-medium text-white/45 mt-1.5 tabular-nums">
+                <span>E</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span>
+                <span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span>
+              </div>
+            </div>
+
+            <!-- Silueta estilizada Península Ibérica con área de presencia -->
+            <div class="col-span-4 bg-black/40 rounded-2xl p-2 border border-white/10 flex flex-col items-center justify-center">
+              <svg viewBox="0 0 100 85" class="w-full h-16">
+                <!-- Contorno simplificado elegante de Península Ibérica -->
+                <path d="M18,14 L46,12 L78,22 L86,32 L72,48 L62,68 L42,74 L24,68 L16,52 L14,28 Z" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
+                <!-- Zona de distribución activa -->
+                <path id="iberia-range-path" d="M22,18 L55,18 L76,30 L64,58 L38,68 L22,54 Z" fill="url(#rangeGrad)" opacity="0.85"/>
+                <!-- Punto de ubicación actual (Madrid / Centro) -->
+                <circle cx="46" cy="40" r="3.5" fill="#FFFFFF"/>
+                <circle cx="46" cy="40" r="7" fill="none" stroke="#34D399" stroke-width="1.5"/>
+                <defs>
+                  <linearGradient id="rangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#34D399"/>
+                    <stop offset="100%" stop-color="#F59E0B"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <span class="text-[9px] text-white/55 font-medium mt-0.5">Presencia local</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botón principal estilo Apple -->
+        <button onclick="saveFromDetailSheet()" class="ios-press w-full py-4 px-5 rounded-[22px] bg-white text-black font-semibold text-[15px] shadow-[0_14px_34px_rgba(255,255,255,0.18)] flex items-center justify-center gap-2">
+          <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          Registrar avistamiento en mi diario
+        </button>
+
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PANTALLA 3: DIARIO DE CAMPO Y COLECCIÓN ("CUADERNO")                -->
+    <!-- =================================================================== -->
+    <section id="screen-journal" class="hidden absolute inset-0 z-30 bg-[#07090D] overflow-y-auto no-scrollbar pt-14 pb-12 px-5">
+
+      <!-- Cabecera con botón volver al visor -->
+      <div class="flex items-center justify-between mb-4">
+        <button onclick="closeJournalView()" class="liquid-pill ios-press rounded-full px-3.5 py-1.5 flex items-center gap-1.5 text-xs font-medium text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+          Visor
+        </button>
+        <span class="text-[11px] font-medium text-white/50">iCloud Sincronizado</span>
+      </div>
+
+      <div class="mb-5">
+        <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400">Cuaderno de Campo</p>
+        <h1 class="text-[30px] font-bold tracking-tight text-white leading-tight">Mis Avistamientos</h1>
+      </div>
+
+      <!-- Resumen superior 2x2 con tarjetas de cristal -->
+      <div class="grid grid-cols-2 gap-2.5 mb-5">
+        <div class="liquid-glass rounded-2xl p-3.5">
+          <p class="text-[11px] text-white/55 font-medium">Especies observadas</p>
+          <div class="flex items-baseline justify-between mt-1">
+            <span id="stat-total-species" class="text-2xl font-bold text-white tabular-nums">18</span>
+            <span class="text-[11px] font-semibold text-emerald-400">+3 este mes</span>
+          </div>
+        </div>
+        <div class="liquid-glass rounded-2xl p-3.5">
+          <p class="text-[11px] text-white/55 font-medium">Salidas este mes</p>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="text-2xl font-bold text-white tabular-nums">7</span>
+            <span class="text-[11px] font-medium text-sky-400">24,8 km</span>
+          </div>
+        </div>
+        <div class="liquid-glass rounded-2xl p-3.5">
+          <p class="text-[11px] text-white/55 font-medium">Racha de campo</p>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="text-2xl font-bold text-amber-300 tabular-nums">5 días</span>
+            <span class="text-[11px] text-white/50">Activa</span>
+          </div>
+        </div>
+        <div class="liquid-glass rounded-2xl p-3.5">
+          <p class="text-[11px] text-white/55 font-medium">Familia favorita</p>
+          <div class="flex items-baseline justify-between mt-1">
+            <span class="text-[15px] font-semibold text-white truncate">Alcedinidae</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtro por pestañas estilo iOS -->
+      <div class="bg-white/[0.06] p-1 rounded-2xl grid grid-cols-3 gap-1 border border-white/10 mb-4">
+        <button onclick="setJournalTab('all')" id="jtab-all" class="jtab-btn py-2 rounded-xl text-xs font-semibold bg-white text-black shadow transition-all">
+          Todos
+        </button>
+        <button onclick="setJournalTab('favorites')" id="jtab-favorites" class="jtab-btn py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white transition-all">
+          Favoritos
+        </button>
+        <button onclick="setJournalTab('acoustic')" id="jtab-acoustic" class="jtab-btn py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white transition-all">
+          Acústicos
+        </button>
+      </div>
+
+      <!-- Tarjetas fotográficas estilo Apple Photos / Journal -->
+      <div id="journal-cards-container" class="flex flex-col gap-3.5">
+        <!-- Generado dinámicamente por JS -->
+      </div>
+    </section>
+
+    <!-- Home Indicator iOS -->
+    <div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-1 bg-white/40 rounded-full pointer-events-none z-50"></div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // DATOS REALES DE LAS 4 ESPECIES CON FOTOGRAFÍA WIKIMEDIA COMMONS
+    // =========================================================================
+    const SPECIES_CATALOG = {
+      kingfisher: {
+        id: 'kingfisher',
+        name: 'Martín pescador común',
+        scientific: 'Alcedo atthis',
+        family: 'Alcedinidae',
+        confidence: '99,4 %',
+        status: 'Residente',
+        wingspan: '24 – 26 cm',
+        weight: '34 – 46 g',
+        habitat: 'Ríos y lagunas',
+        phenology: 'Residente anual',
+        photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Common_Kingfisher_Alcedo_atthis.jpg/800px-Common_Kingfisher_Alcedo_atthis.jpg',
+        fallbackGradient: 'from-cyan-900 via-teal-950 to-slate-950',
+        freqLabel: '3.4 kHz · Silbido territorial',
+        sonotecaSubtitle: 'Silbido agudo penetrante "tsee-kee"',
+        notesTerritorial: [3400, 3680, 3250, 3550],
+        notesFlight: [3750, 4050, 3820],
+        seasonality: [78, 82, 90, 95, 100, 100, 96, 92, 86, 82, 78, 76],
+        hotspots: [
+          { x: '58%', y: '40%', title: 'Pico en daga', desc: 'Largo, recto y completamente negro en el macho adulto; ideal para pescar en picado.' },
+          { x: '42%', y: '48%', title: 'Dorso turquesa', desc: 'Plumaje estructural azul cobalto y turquesa iridiscente que destella sobre el agua.' },
+          { x: '52%', y: '58%', title: 'Vientre cobrizo', desc: 'Pecho y flancos naranja intenso en contraste con la garganta blanca.' }
+        ],
+        plumage: {
+          male: {
+            desc: 'Dorso azul cobalto y turquesa eléctrico iridiscente, mejillas y partes inferiores naranja cobrizo intenso. Pico largo completamente negro en forma de daga.',
+            note: 'Suele posarse inmóvil en ramas bajas sobre aguas limpias antes de zambullirse verticalmente.'
+          },
+          female: {
+            desc: 'Muy similar al macho adulto, pero se identifica por presentar la base de la mandíbula inferior de color naranja rojizo vivo.',
+            note: 'Durante el cortejo, el macho ofrece pequeños peces orientados cabeza adelante a la hembra.'
+          },
+          juvenile: {
+            desc: 'Los ejemplares jóvenes muestran tonos verdosos más apagados en el dorso, pecho ligeramente escamado y patas parduzcas en lugar de rojo coral.',
+            note: 'En vuelo rasante destaca una brillante línea dorsal azul eléctrico.'
+          }
+        }
+      },
+
+      beeeater: {
+        id: 'beeeater',
+        name: 'Abejaruco europeo',
+        scientific: 'Merops apiaster',
+        family: 'Meropidae',
+        confidence: '99,1 %',
+        status: 'Estival',
+        wingspan: '44 – 49 cm',
+        weight: '44 – 78 g',
+        habitat: 'Taludes y campiñas',
+        phenology: 'Estival (Abr–Sep)',
+        photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Merops_apiaster_-_European_bee-eater_-_01.jpg/800px-Merops_apiaster_-_European_bee-eater_-_01.jpg',
+        fallbackGradient: 'from-amber-900 via-teal-950 to-slate-950',
+        freqLabel: '2.3 kHz · Reclamo líquido',
+        sonotecaSubtitle: 'Reclamo aflautado ondulante "prüük-prüük"',
+        notesTerritorial: [2150, 2480, 2220, 2540],
+        notesFlight: [2320, 2650, 2380],
+        seasonality: [0, 0, 15, 85, 100, 100, 100, 95, 65, 10, 0, 0],
+        hotspots: [
+          { x: '55%', y: '44%', title: 'Garganta amarilla', desc: 'Amarillo limón luminoso delimitado por un fino collar negro muy nítido.' },
+          { x: '44%', y: '38%', title: 'Píleo castaño', desc: 'Corona castaño rojizo intenso con antifaz ocular negro y frente blanca.' },
+          { x: '46%', y: '62%', title: 'Pecho turquesa', desc: 'Partes inferiores azul verdoso brillante visible tanto posado como en planeo.' }
+        ],
+        plumage: {
+          male: {
+            desc: 'Plumaje multicolor inconfundible: garganta amarillo vivo con collar negro, vientre turquesa, píleo castaño y escapulares dorado pálido. Rectrices centrales alargadas.',
+            note: 'Caza himenópteros al vuelo y los golpea contra el posadero para retirar el aguijón.'
+          },
+          female: {
+            desc: 'La hembra presenta las escapulares de tono más verdoso que dorado y las dos plumas centrales de la cola ligeramente más cortas.',
+            note: 'Nidifica en colonias excavando galerías profundas en taludes arenosos de ríos.'
+          },
+          juvenile: {
+            desc: 'Los juveniles carecen del collar negro bajo la garganta, muestran dorso verde uniforme y no tienen prolongadas las rectrices centrales.',
+            note: 'En vuelo exhibe silueta estilizada tipo halcón con alas triangulares cobrizas.'
+          }
+        }
+      },
+
+      hoopoe: {
+        id: 'hoopoe',
+        name: 'Abubilla común',
+        scientific: 'Upupa epops',
+        family: 'Upupidae',
+        confidence: '98,7 %',
+        status: 'Estival / Residente',
+        wingspan: '42 – 46 cm',
+        weight: '46 – 89 g',
+        habitat: 'Dehesas y olivares',
+        phenology: 'Estival · Parcial res.',
+        photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Common_hoopoe_%28Upupa_epops%29.jpg/800px-Common_hoopoe_%28Upupa_epops%29.jpg',
+        fallbackGradient: 'from-orange-950 via-stone-900 to-black',
+        freqLabel: '620 Hz · Canto trisílabo',
+        sonotecaSubtitle: 'Canto grave repetitivo "up-up-up"',
+        notesTerritorial: [620, 620, 605, 620, 620, 605],
+        notesFlight: [780, 710, 640],
+        seasonality: [25, 35, 78, 95, 100, 100, 95, 90, 72, 42, 25, 20],
+        hotspots: [
+          { x: '46%', y: '30%', title: 'Cresta eréctil', desc: 'Abanico de plumas canela rematadas con puntas negras que despliega al posarse.' },
+          { x: '62%', y: '42%', title: 'Pico decurvado', desc: 'Largo, fino y ligeramente curvado, perfecto para sondear invertebrados en el suelo.' },
+          { x: '38%', y: '56%', title: 'Alas cebradas', desc: 'Bandas blancas y negras de altísimo contraste muy visibles al abrir las alas.' }
+        ],
+        plumage: {
+          male: {
+            desc: 'Cuerpo rosado acanelado elegante, cresta eréctil con puntas negras y alas y cola intensamente barreadas en blanco y negro.',
+            note: 'Su canto grave trisílabo "up-up-up" puede escucharse a gran distancia en primavera.'
+          },
+          female: {
+            desc: 'Plumaje muy similar al macho, con tonos canela ligeramente más suaves en pecho y garganta.',
+            note: 'Camina con paso decidido por claros de dehesa y céspedes sondeando la tierra blanda.'
+          },
+          juvenile: {
+            desc: 'Los juveniles presentan un pico notablemente más corto y recto que los adultos, además de tonos más apagados.',
+            note: 'Su vuelo ondulado e irregular recuerda al batir de una gran mariposa blanquinegra.'
+          }
+        }
+      },
+
+      owl: {
+        id: 'owl',
+        name: 'Búho real',
+        scientific: 'Bubo bubo',
+        family: 'Strigidae',
+        confidence: '99,6 %',
+        status: 'Residente',
+        wingspan: '160 – 188 cm',
+        weight: '1,8 – 3,2 kg',
+        habitat: 'Cortados y bosques',
+        phenology: 'Residente · Nocturno',
+        photo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Bubo_bubo_3_%28Martin_Mecnarowski%29.jpg/800px-Bubo_bubo_3_%28Martin_Mecnarowski%29.jpg',
+        fallbackGradient: 'from-amber-950 via-neutral-900 to-black',
+        freqLabel: '340 Hz · Ulular profundo',
+        sonotecaSubtitle: 'Ulular grave bisílabo "u-hu" al crepúsculo',
+        notesTerritorial: [340, 290, 340, 285],
+        notesFlight: [420, 360],
+        seasonality: [95, 100, 95, 90, 88, 85, 85, 88, 92, 95, 98, 96],
+        hotspots: [
+          { x: '50%', y: '38%', title: 'Ojos naranja ámbar', desc: 'Grandes ojos frontales de iris naranja intenso adaptados a visión crepuscular.' },
+          { x: '44%', y: '24%', title: 'Penachos auriculares', desc: 'Largos penachos de plumas oscuras sobre la cabeza que expresan su estado de alerta.' },
+          { x: '50%', y: '62%', title: 'Plumaje críptico', desc: 'Pecho ocráceo densamente estriado con flancos barreados para camuflarse en roca.' }
+        ],
+        plumage: {
+          male: {
+            desc: 'La rapaz nocturna más grande de Europa. Plumaje pardo ocráceo densamente listado, grandes ojos naranja ámbar y largos penachos cefálicos oscuros.',
+            note: 'Inicia su actividad vocal al atardecer desde posaderos elevados en cortados rocosos.'
+          },
+          female: {
+            desc: 'Idéntico patrón de plumaje que el macho, pero claramente más corpulenta y pesada, con tono vocal ligeramente más agudo en dúos territoriales.',
+            note: 'Plumaje extremadamente suave con bordes aterciopelados que permiten un vuelo silencioso.'
+          },
+          juvenile: {
+            desc: 'Durante el primer verano conserva plumón mesoptilo ocráceo en cabeza y pecho, con penachos auriculares aún cortos.',
+            note: 'En vuelo muestra alas anchísimas y poderosas con planeos rectos al crepúsculo.'
+          }
+        }
+      }
+    };
+
+    // =========================================================================
+    // ESTADO REACTIVO DE LA APLICACIÓN
+    // =========================================================================
+    const appState = {
+      currentBirdId: 'kingfisher',
+      zoom: 1,
+      cameraMode: 'foto',
+      acousticListening: false,
+      plumageTab: 'male',
+      callMode: 'territorial',
+      journalTab: 'all',
+      favorites: new Set(['kingfisher', 'owl']),
+      sightings: [
+        {
+          id: 101,
+          birdId: 'kingfisher',
+          location: 'Laguna del Campillo · Rivas',
+          time: 'Hoy · 08:11',
+          coords: '40.324° N, 3.508° O',
+          method: 'Visual + Canto',
+          isAcoustic: true
+        },
+        {
+          id: 102,
+          birdId: 'beeeater',
+          location: 'Soto de Viñuelas · Tres Cantos',
+          time: 'Ayer · 18:42',
+          coords: '40.598° N, 3.662° O',
+          method: 'Óptica 2x',
+          isAcoustic: false
+        },
+        {
+          id: 103,
+          birdId: 'owl',
+          location: 'Hoces del Duratón · Segovia',
+          time: '06 Dic · 18:19',
+          coords: '41.309° N, 3.841° O',
+          method: 'Acústico',
+          isAcoustic: true
+        },
+        {
+          id: 104,
+          birdId: 'hoopoe',
+          location: 'Río Manzanares · El Pardo',
+          time: '02 Dic · 09:05',
+          coords: '40.517° N, 3.776° O',
+          method: 'Visual 1x',
+          isAcoustic: false
+        }
+      ]
+    };
+
+    let audioCtx = null;
+    let spectrogramAnimId = null;
+    let diWaveInterval = null;
+    let sonotecaInterval = null;
+
+    // =========================================================================
+    // SÍNTESIS DE AUDIO REALISTA CON WEB AUDIO API (Sin dependencias externas)
+    // =========================================================================
+    function playBirdSynth(frequencies, type = 'sine') {
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        frequencies.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+
+          const startTime = now + i * 0.17;
+          const duration = 0.14;
+
+          osc.frequency.setValueAtTime(freq, startTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.06, startTime + duration * 0.5);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.94, startTime + duration);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.12, startTime + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        });
+      } catch (err) {
+        // Silencio seguro si el navegador restringe audio
+      }
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE SELECTOR EXTERIOR DE ESCENARIOS DE CAMPO
+    // =========================================================================
+    function renderExternalSceneSelector() {
+      const container = document.getElementById('external-scene-list');
+      container.innerHTML = Object.values(SPECIES_CATALOG).map(bird => {
+        const isSelected = bird.id === appState.currentBirdId;
+        return `
+          <button
+            onclick="selectSceneBird('${bird.id}')"
+            class="ios-press flex items-center gap-3 p-2.5 rounded-2xl text-left transition-all ${
+              isSelected
+                ? 'bg-white text-black shadow-lg'
+                : 'bg-white/[0.06] hover:bg-white/[0.11] text-white border border-white/10'
+            }"
+          >
+            <img
+              src="${bird.photo}"
+              alt="${bird.name}"
+              onerror="this.style.display='none'"
+              class="w-11 h-11 rounded-xl object-cover shrink-0 bg-slate-800"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold truncate">${bird.name}</p>
+              <p class="text-[10.5px] italic truncate ${isSelected ? 'text-black/65' : 'text-white/55'}">${bird.scientific}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // PANTALLA 1: VISOR ÓPTICO PRO
+    // =========================================================================
+    function selectSceneBird(birdId) {
+      appState.currentBirdId = birdId;
+      appState.plumageTab = 'male';
+      const bird = SPECIES_CATALOG[birdId];
+
+      // Cargar fotografía principal en visor con fallback seguro
+      const heroImg = document.getElementById('camera-hero-img');
+      const fallbackBg = document.getElementById('camera-fallback-bg');
+      heroImg.classList.remove('hidden');
+      fallbackBg.classList.add('hidden');
+      heroImg.onerror = () => {
+        heroImg.classList.add('hidden');
+        fallbackBg.className = `absolute inset-0 bg-gradient-to-br ${bird.fallbackGradient}`;
+      };
+      heroImg.src = bird.photo;
+
+      // Actualizar miniatura circular y textos de la cápsula Liquid Glass
+      const avatar = document.getElementById('capsule-avatar');
+      avatar.src = bird.photo;
+      document.getElementById('capsule-common-name').textContent = bird.name;
+      document.getElementById('capsule-sci-name').textContent = bird.scientific;
+      document.getElementById('capsule-status').textContent = bird.status;
+      document.getElementById('eye-focus-label').textContent = `Enfoque ocular · ${bird.confidence}`;
+      document.getElementById('spectrogram-hz').textContent = bird.freqLabel;
+
+      // Micro-animación de re-enfoque en retícula
+      const reticle = document.getElementById('optical-reticle');
+      reticle.style.transform = 'scale(0.91)';
+      setTimeout(() => { reticle.style.transform = 'scale(1)'; }, 180);
+
+      renderExternalSceneSelector();
+      updateJournalShortcutThumb();
+
+      // Si la ficha está abierta, sincronizarla
+      if (!document.getElementById('screen-detail').classList.contains('hidden')) {
+        renderSpeciesDetail();
+      }
+    }
+
+    function setOpticalZoom(zoomVal) {
+      appState.zoom = zoomVal;
+      document.getElementById('camera-hero-img').style.transform = `scale(${zoomVal})`;
+
+      document.querySelectorAll('.z-pill').forEach(btn => {
+        btn.className = 'z-pill w-8 h-8 rounded-full text-[11px] font-semibold tabular-nums text-white/75 hover:text-white transition-all';
+      });
+      const id = zoomVal === 1 ? 'z-btn-1' : (zoomVal < 2 ? 'z-btn-2' : 'z-btn-5');
+      document.getElementById(id).className = 'z-pill w-8 h-8 rounded-full text-[11px] font-semibold tabular-nums bg-white/20 text-amber-300 border border-white/25 transition-all';
+    }
+
+    function setCameraMode(mode) {
+      appState.cameraMode = mode;
+      ['foto', 'canto', 'rafaga'].forEach(m => {
+        const el = document.getElementById(`mode-${m}`);
+        el.className = m === mode
+          ? 'cam-mode-btn text-amber-300 transition-colors'
+          : 'cam-mode-btn text-white/50 hover:text-white/80 transition-colors';
+      });
+
+      const shutterInner = document.getElementById('shutter-inner');
+      if (mode === 'canto') {
+        shutterInner.className = 'w-full h-full rounded-full bg-sky-400 transition-all duration-200';
+        if (!appState.acousticListening) toggleAcousticMode();
+      } else if (mode === 'rafaga') {
+        shutterInner.className = 'w-full h-full rounded-full bg-amber-300 transition-all duration-200';
+      } else {
+        shutterInner.className = 'w-full h-full rounded-full bg-white transition-all duration-200';
+      }
+    }
+
+    function toggleAcousticMode() {
+      appState.acousticListening = !appState.acousticListening;
+      const specPanel = document.getElementById('live-spectrogram-panel');
+      const micLabel = document.getElementById('top-mic-label');
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+
+      if (appState.acousticListening) {
+        specPanel.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+        specPanel.classList.add('opacity-100', 'translate-y-0');
+        micLabel.textContent = 'Oyendo…';
+        micLabel.classList.add('text-sky-300');
+
+        expandDynamicIsland('Espectrograma vivo', true, 'bg-sky-400');
+        playBirdSynth(bird.notesTerritorial);
+        startSpectrogramCanvas();
+      } else {
+        specPanel.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+        specPanel.classList.remove('opacity-100', 'translate-y-0');
+        micLabel.textContent = 'Escuchar';
+        micLabel.classList.remove('text-sky-300');
+
+        resetDynamicIsland();
+        cancelAnimationFrame(spectrogramAnimId);
+      }
+    }
+
+    function startSpectrogramCanvas() {
+      const canvas = document.getElementById('spectrogram-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth * 2;
+      canvas.height = canvas.offsetHeight * 2;
+
+      let phase = 0;
+      function draw() {
+        if (!appState.acousticListening) return;
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const bars = 46;
+        const gap = 4;
+        const barW = (w - (bars - 1) * gap) / bars;
+
+        for (let i = 0; i < bars; i++) {
+          const wave = Math.sin(i * 0.28 + phase) * 0.5 + 0.5;
+          const harmonic = Math.cos(i * 0.62 - phase * 1.4) * 0.5 + 0.5;
+          const amp = (wave * 0.65 + harmonic * 0.35) * (h * 0.78) + 8;
+
+          const grad = ctx.createLinearGradient(0, h - amp, 0, h);
+          grad.addColorStop(0, '#38BDF8');
+          grad.addColorStop(0.55, '#34D399');
+          grad.addColorStop(1, 'rgba(52, 211, 153, 0.15)');
+
+          ctx.fillStyle = grad;
+          const x = i * (barW + gap);
+          const y = (h - amp) / 2;
+          ctx.beginPath();
+          ctx.roundRect(x, y, barW, amp, 4);
+          ctx.fill();
+        }
+        phase += 0.14;
+        spectrogramAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // Dynamic Island expansiva
+    function expandDynamicIsland(text, showWave = false, dotColor = 'bg-emerald-400') {
+      const di = document.getElementById('dynamic-island');
+      const diLabel = document.getElementById('di-label');
+      const diDot = document.getElementById('di-dot');
+      const diBars = document.getElementById('di-bars');
+
+      di.style.width = '226px';
+      di.style.height = '38px';
+      diLabel.textContent = text;
+      diDot.className = `w-2 h-2 rounded-full ${dotColor} shrink-0`;
+
+      if (showWave) {
+        diBars.classList.remove('hidden');
+        diBars.classList.add('flex');
+        clearInterval(diWaveInterval);
+        diWaveInterval = setInterval(() => {
+          document.querySelectorAll('.di-wave').forEach(b => {
+            b.style.height = `${Math.floor(Math.random() * 11) + 4}px`;
+          });
+        }, 150);
+      } else {
+        diBars.classList.add('hidden');
+        diBars.classList.remove('flex');
+      }
+    }
+
+    function resetDynamicIsland() {
+      const di = document.getElementById('dynamic-island');
+      const diLabel = document.getElementById('di-label');
+      const diDot = document.getElementById('di-dot');
+      const diBars = document.getElementById('di-bars');
+
+      clearInterval(diWaveInterval);
+      di.style.width = '124px';
+      di.style.height = '33px';
+      diLabel.textContent = 'Enfoque activo';
+      diDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+      diBars.classList.add('hidden');
+      diBars.classList.remove('flex');
+    }
+
+    // Disparador háptico con destello de obturador y guardado inmediato
+    function triggerShutterCapture() {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      const shutter = document.getElementById('shutter-overlay');
+      shutter.classList.remove('shutter-active');
+      void shutter.offsetWidth;
+      shutter.classList.add('shutter-active');
+
+      const methodMap = {
+        foto: `Óptica ${appState.zoom === 1 ? '1x' : appState.zoom < 2 ? '2x' : '5x'}`,
+        canto: 'Acústico en vivo',
+        rafaga: 'Ráfaga Pro 12 fps'
+      };
+
+      addSightingEntry(bird.id, methodMap[appState.cameraMode], appState.cameraMode === 'canto');
+      expandDynamicIsland(`Guardado · ${bird.name.split(' ')[0]}`, false, 'bg-emerald-400');
+
+      setTimeout(() => {
+        if (!appState.acousticListening) resetDynamicIsland();
+      }, 2400);
+    }
+
+    // =========================================================================
+    // PANTALLA 2: FICHA EDITORIAL DE ESPECIE
+    // =========================================================================
+    function openSpeciesDetail() {
+      renderSpeciesDetail();
+      document.getElementById('screen-detail').classList.remove('hidden');
+    }
+
+    function closeSpeciesDetail() {
+      document.getElementById('screen-detail').classList.add('hidden');
+      document.getElementById('hotspot-tooltip').classList.add('hidden');
+    }
+
+    function renderSpeciesDetail() {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+
+      const photo = document.getElementById('detail-hero-photo');
+      const fallback = document.getElementById('detail-fallback-bg');
+      photo.classList.remove('hidden');
+      fallback.classList.add('hidden');
+      photo.onerror = () => {
+        photo.classList.add('hidden');
+        fallback.className = `absolute inset-0 bg-gradient-to-br ${bird.fallbackGradient}`;
+      };
+      photo.src = bird.photo;
+
+      document.getElementById('detail-family-tag').textContent = bird.family;
+      document.getElementById('detail-confidence-tag').textContent = `${bird.confidence} precisión`;
+      document.getElementById('detail-title').textContent = bird.name;
+      document.getElementById('detail-sci').textContent = bird.scientific;
+
+      document.getElementById('metric-wingspan').textContent = bird.wingspan;
+      document.getElementById('metric-weight').textContent = bird.weight;
+      document.getElementById('metric-habitat').textContent = bird.habitat;
+      document.getElementById('metric-phenology').textContent = bird.phenology;
+
+      // Estado de favorito
+      updateFavoriteIcon();
+
+      // Puntos diagnósticos luminosos sobre la fotografía
+      const hotspotsContainer = document.getElementById('diagnostic-hotspots');
+      hotspotsContainer.innerHTML = bird.hotspots.map((hp, index) => `
+        <button
+          onclick="showHotspotInfo(${index})"
+          style="left: ${hp.x}; top: ${hp.y};"
+          class="absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 flex items-center justify-center z-20"
+          aria-label="${hp.title}"
+        >
+          <span class="hotspot-ring absolute w-6 h-6 rounded-full bg-amber-300/60"></span>
+          <span class="relative w-3.5 h-3.5 rounded-full bg-amber-300 border-2 border-black shadow-md"></span>
+        </button>
+      `).join('');
+
+      // Plumaje activo
+      selectPlumageTab(appState.plumageTab);
+
+      // Sonoteca
+      document.getElementById('sonoteca-subtitle').textContent = bird.sonotecaSubtitle;
+      const barsContainer = document.getElementById('sonoteca-bars');
+      const heights = [28, 52, 84, 42, 96, 68, 34, 92, 100, 58, 38, 82, 94, 48, 32, 76, 90, 62, 40, 86, 54, 36, 60, 28];
+      barsContainer.innerHTML = heights.map(h => `
+        <span class="sono-bar flex-1 bg-white/30 rounded-full transition-all duration-150" style="height: ${h}%"></span>
+      `).join('');
+
+      // Gráfico estacionalidad Enero - Diciembre
+      const seasonBars = document.getElementById('detail-season-bars');
+      seasonBars.innerHTML = bird.seasonality.map((val, idx) => {
+        const isCurrentMonth = idx === 11; // Diciembre
+        const colorClass = val >= 80
+          ? 'bg-gradient-to-t from-emerald-500 to-emerald-300'
+          : val >= 35
+            ? 'bg-gradient-to-t from-amber-500/80 to-amber-300'
+            : 'bg-white/15';
+        return `
+          <div class="h-full flex items-end">
+            <div class="w-full rounded-t-sm ${colorClass} ${isCurrentMonth ? 'ring-1 ring-white' : ''}" style="height: ${Math.max(val, 14)}%"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function showHotspotInfo(index) {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      const hp = bird.hotspots[index];
+      const tooltip = document.getElementById('hotspot-tooltip');
+      document.getElementById('hotspot-title').textContent = hp.title;
+      document.getElementById('hotspot-desc').textContent = hp.desc;
+      tooltip.classList.remove('hidden');
+    }
+
+    function selectPlumageTab(tab) {
+      appState.plumageTab = tab;
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      const data = bird.plumage[tab];
+
+      ['male', 'female', 'juvenile'].forEach(t => {
+        const btn = document.getElementById(`seg-${t}`);
+        btn.className = t === tab
+          ? 'seg-btn py-2 rounded-xl text-[11.5px] font-semibold bg-white text-black shadow transition-all'
+          : 'seg-btn py-2 rounded-xl text-[11.5px] font-medium text-white/70 hover:text-white transition-all';
+      });
+
+      document.getElementById('plumage-description').textContent = data.desc;
+      document.getElementById('plumage-field-note').textContent = data.note;
+    }
+
+    function toggleFavoriteBird() {
+      const id = appState.currentBirdId;
+      if (appState.favorites.has(id)) {
+        appState.favorites.delete(id);
+      } else {
+        appState.favorites.add(id);
+      }
+      updateFavoriteIcon();
+    }
+
+    function updateFavoriteIcon() {
+      const icon = document.getElementById('detail-fav-icon');
+      const isFav = appState.favorites.has(appState.currentBirdId);
+      if (isFav) {
+        icon.setAttribute('fill', '#F43F5E');
+        icon.setAttribute('stroke', '#F43F5E');
+        icon.style.transform = 'scale(1.15)';
+        setTimeout(() => { icon.style.transform = 'scale(1)'; }, 200);
+      } else {
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('stroke', 'currentColor');
+      }
+    }
+
+    function switchCallMode(mode) {
+      appState.callMode = mode;
+      const tBtn = document.getElementById('call-btn-territorial');
+      const fBtn = document.getElementById('call-btn-flight');
+      if (mode === 'territorial') {
+        tBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-white/15 text-white transition-all';
+        fBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-medium text-white/55 hover:text-white transition-all';
+      } else {
+        fBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-white/15 text-white transition-all';
+        tBtn.className = 'px-2.5 py-1 rounded-full text-[10.5px] font-medium text-white/55 hover:text-white transition-all';
+      }
+    }
+
+    function playSpeciesAudio() {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      const notes = appState.callMode === 'territorial' ? bird.notesTerritorial : bird.notesFlight;
+      playBirdSynth(notes);
+
+      const bars = document.querySelectorAll('.sono-bar');
+      clearInterval(sonotecaInterval);
+      let cursor = 0;
+
+      sonotecaInterval = setInterval(() => {
+        bars.forEach((b, idx) => {
+          if (idx <= cursor) {
+            b.classList.remove('bg-white/30');
+            b.classList.add('bg-emerald-400');
+          } else {
+            b.classList.add('bg-white/30');
+            b.classList.remove('bg-emerald-400');
+          }
+        });
+        cursor += 2;
+        if (cursor > bars.length + 2) {
+          clearInterval(sonotecaInterval);
+          bars.forEach(b => {
+            b.classList.add('bg-white/30');
+            b.classList.remove('bg-emerald-400');
+          });
+        }
+      }, 90);
+    }
+
+    function shareBirdCard() {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      expandDynamicIsland(`Enlace copiado · ${bird.name.split(' ')[0]}`, false, 'bg-sky-400');
+      setTimeout(() => {
+        if (!appState.acousticListening) resetDynamicIsland();
+      }, 2200);
+    }
+
+    function saveFromDetailSheet() {
+      const bird = SPECIES_CATALOG[appState.currentBirdId];
+      addSightingEntry(bird.id, 'Ficha editorial', false);
+      expandDynamicIsland(`Añadido al cuaderno`, false, 'bg-emerald-400');
+      setTimeout(() => {
+        closeSpeciesDetail();
+        openJournalView();
+        resetDynamicIsland();
+      }, 650);
+    }
+
+    // =========================================================================
+    // PANTALLA 3: DIARIO DE CAMPO Y COLECCIÓN ("CUADERNO")
+    // =========================================================================
+    function openJournalView() {
+      renderJournalCards();
+      document.getElementById('screen-journal').classList.remove('hidden');
+    }
+
+    function closeJournalView() {
+      document.getElementById('screen-journal').classList.add('hidden');
+    }
+
+    function addSightingEntry(birdId, methodLabel, isAcoustic = false) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+
+      appState.sightings.unshift({
+        id: Date.now(),
+        birdId,
+        location: 'El Pardo · Madrid',
+        time: `Hoy · ${hh}:${mm}`,
+        coords: '40.517° N, 3.776° O',
+        method: methodLabel,
+        isAcoustic
+      });
+
+      document.getElementById('journal-count-pill').textContent = appState.sightings.length;
+      document.getElementById('stat-total-species').textContent = 18 + (appState.sightings.length - 4);
+      updateJournalShortcutThumb();
+    }
+
+    function updateJournalShortcutThumb() {
+      const latest = appState.sightings[0];
+      if (!latest) return;
+      const bird = SPECIES_CATALOG[latest.birdId];
+      document.getElementById('journal-shortcut-img').src = bird.photo;
+    }
+
+    function setJournalTab(tab) {
+      appState.journalTab = tab;
+      ['all', 'favorites', 'acoustic'].forEach(t => {
+        const btn = document.getElementById(`jtab-${t}`);
+        btn.className = t === tab
+          ? 'jtab-btn py-2 rounded-xl text-xs font-semibold bg-white text-black shadow transition-all'
+          : 'jtab-btn py-2 rounded-xl text-xs font-medium text-white/70 hover:text-white transition-all';
+      });
+      renderJournalCards();
+    }
+
+    function renderJournalCards() {
+      const container = document.getElementById('journal-cards-container');
+      const list = appState.sightings.filter(item => {
+        if (appState.journalTab === 'favorites') return appState.favorites.has(item.birdId);
+        if (appState.journalTab === 'acoustic') return item.isAcoustic;
+        return true;
+      });
+
+      container.innerHTML = list.map(item => {
+        const bird = SPECIES_CATALOG[item.birdId];
+        const isFav = appState.favorites.has(item.birdId);
+        return `
+          <article onclick="openJournalSpecies('${bird.id}')" class="liquid-glass ios-press cursor-pointer rounded-[24px] p-3 flex items-center gap-3.5 hover:border-white/30 transition-all">
+            <div class="relative w-[78px] h-[78px] rounded-2xl overflow-hidden shrink-0 bg-slate-800 border border-white/15">
+              <img src="${bird.photo}" alt="${bird.name}" onerror="this.style.display='none'" class="w-full h-full object-cover" />
+              ${isFav ? `<span class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-black/65 backdrop-blur flex items-center justify-center text-rose-400 text-[10px]">♥</span>` : ''}
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2 mb-0.5">
+                <span class="text-[11px] font-semibold text-emerald-400 tabular-nums">${item.time}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-medium text-white/80">${item.method}</span>
+              </div>
+
+              <h3 class="text-[15.5px] font-semibold text-white truncate">${bird.name}</h3>
+              <p class="text-[11.5px] italic text-white/55 truncate mb-1.5">${bird.scientific}</p>
+
+              <div class="flex items-center justify-between text-[10.5px] text-white/60">
+                <span class="truncate flex items-center gap-1">
+                  <svg class="w-3 h-3 text-sky-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                  </svg>
+                  ${item.location}
+                </span>
+                <span class="tabular-nums text-white/40 hidden sm:inline">${item.coords}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openJournalSpecies(birdId) {
+      selectSceneBird(birdId);
+      closeJournalView();
+      openSpeciesDetail();
+    }
+
+    // =========================================================================
+    // INICIALIZACIÓN AL CARGAR LA VENTANA
+    // =========================================================================
+    window.onload = function () {
+      selectSceneBird('kingfisher');
+      renderJournalCards();
+    };
+  </script>
+</body>
+</html>

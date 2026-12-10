@@ -1,0 +1,9 @@
+*.xcodeproj/
+*.xcworkspace/
+Pods/
+build/
+Payload/
+*.ipa
+.venv/
+VistaPajaro/Modelos/Aves.mlpackage/
+VistaPajaro/Modelos/etiquetas.json
